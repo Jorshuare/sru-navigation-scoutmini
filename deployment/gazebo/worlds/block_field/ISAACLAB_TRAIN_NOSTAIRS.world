@@ -1,0 +1,55 @@
+<?xml version="1.0" ?>
+<!-- ISAACLAB_TRAIN.world with every staircase flattened to the floor (2026-10-29).
+     Same terrain pose, light and model properties as the original; the model is written inline so
+     the world loads from an absolute path without changing GZ_SIM_RESOURCE_PATH or rebuilding
+     b2w_sim_worlds. Original world: b2w_sim_worlds/worlds/ISAACLAB_TRAIN.world (untouched). -->
+<sdf version="1.10">
+  <world name="ISAACLAB_TRAIN_world">
+
+    <model name="ISAACLAB_TRAIN">
+      <pose>-10 -5 0 0 0 0</pose>
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <mesh>
+              <uri>models/ISAACLAB_TRAIN_NOSTAIRS/meshes/ISAACLAB_TRAIN_NOSTAIRS.dae</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <mesh>
+              <uri>models/ISAACLAB_TRAIN_NOSTAIRS/meshes/ISAACLAB_TRAIN_NOSTAIRS.dae</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.8 0.8 0.8 1</ambient>
+            <diffuse>0.8 0.8 0.8 1</diffuse>
+            <specular>0.8 0.8 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <cast_shadows>true</cast_shadows>
+      <intensity>1</intensity>
+      <direction>-0.5 0.1 -0.9</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <linear>0.01</linear>
+        <constant>0.9</constant>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <spot>
+        <inner_angle>0</inner_angle>
+        <outer_angle>0</outer_angle>
+        <falloff>0</falloff>
+      </spot>
+    </light>
+  </world>
+</sdf>

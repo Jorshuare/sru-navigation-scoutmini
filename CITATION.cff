@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below and the SRU work it builds on."
+title: "SRU Mapless Navigation for the AgileX Scout Mini"
+authors:
+  - family-names: Ogunlade
+    given-names: Joshua Oluwaseun
+  - family-names: Huai
+    given-names: Jianzhu
+  - family-names: Fu
+    given-names: Guowei
+repository-code: "https://github.com/Jorshuare/sru-navigation-learning-scoutmini"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "Mapless Indoor Navigation for a Skid-Steer Robot Using a Depth Camera and Spatially-Enhanced Recurrent Memory"
+  authors:
+    - family-names: Ogunlade
+      given-names: Joshua Oluwaseun
+    - family-names: Huai
+      given-names: Jianzhu
+    - family-names: Fu
+      given-names: Guowei
+  collection-title: "International Conference on Ubiquitous Positioning, Indoor Navigation and Location-Based Services (UPINLBS)"
+  year: 2026
+references:
+  - type: article
+    title: "Spatially-enhanced recurrent memory for long-range mapless navigation via end-to-end reinforcement learning"
+    authors:
+      - family-names: Yang
+        given-names: Fan
+      - family-names: Frivik
+        given-names: Per
+      - family-names: Hoeller
+        given-names: David
+      - family-names: Wang
+        given-names: Chen
+      - family-names: Cadena
+        given-names: Cesar
+      - family-names: Hutter
+        given-names: Marco
+    journal: "The International Journal of Robotics Research"
+    year: 2025
+    doi: "10.1177/02783649251401926"

@@ -1,0 +1,41 @@
+%YAML:1.0
+# Camera + camera-to-IMU config for the SIMULATED ZED2 stereo pair (gazebo_real.xacro
+# sensors zed_left / zed_right). Format from rpng/open_vins config/euroc_mav.
+#
+# T_imu_cam = pose of the camera in the IMU frame (R_CtoI, p_CinI), as OpenVINS expects
+# (this is the INVERSE of Kalibr's usual T_cam_imu).
+#   IMU frame (= camera link): x forward, y left, z up.
+#   Camera optical frame: x right, y down, z forward.
+#   R_CtoI columns = camera axes in IMU frame: x_cam=(0,-1,0), y_cam=(0,0,-1), z_cam=(1,0,0).
+#   p_CinI: left lens at y=+0.06 m, right lens at y=-0.06 m (120 mm ZED2 baseline).
+#
+# Intrinsics: ideal pinhole, no distortion (Gazebo renders without lens distortion).
+#   fx = fy = (672/2) / tan(1.92/2) = 235.235 px; cx, cy = image centre.
+#   VERIFY against /zed/left/camera_info at the first Gazebo launch.
+
+cam0:
+  T_imu_cam:
+    - [ 0.0,  0.0, 1.0,  0.0]
+    - [-1.0,  0.0, 0.0,  0.06]
+    - [ 0.0, -1.0, 0.0,  0.0]
+    - [ 0.0,  0.0, 0.0,  1.0]
+  cam_overlaps: [1]
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [235.235, 235.235, 336.0, 188.0] # fu, fv, cu, cv
+  resolution: [672, 376]
+  rostopic: /zed/left/image_raw
+cam1:
+  T_imu_cam:
+    - [ 0.0,  0.0, 1.0,  0.0]
+    - [-1.0,  0.0, 0.0, -0.06]
+    - [ 0.0, -1.0, 0.0,  0.0]
+    - [ 0.0,  0.0, 0.0,  1.0]
+  cam_overlaps: [0]
+  camera_model: pinhole
+  distortion_coeffs: [0.0, 0.0, 0.0, 0.0]
+  distortion_model: radtan
+  intrinsics: [235.235, 235.235, 336.0, 188.0] # fu, fv, cu, cv
+  resolution: [672, 376]
+  rostopic: /zed/right/image_raw

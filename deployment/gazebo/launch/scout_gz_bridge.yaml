@@ -1,0 +1,87 @@
+# gz topic consumed by DiffDrive plugin. Only ONE ROS_TO_GZ entry may ever
+# target gz topic "cmd_vel" here - a second entry silently loses the
+# gz-transport advertisement race (e.g. a plain "cmd_vel" entry alongside
+# this one). For manual teleop, remap instead of adding a second entry:
+#   ros2 run teleop_twist_keyboard teleop_twist_keyboard \
+#     --ros-args -r cmd_vel:=/path_manager/path_manager_ros/nav_vel
+- ros_topic_name: "path_manager/path_manager_ros/nav_vel"
+  gz_topic_name: "cmd_vel"
+  ros_type_name: "geometry_msgs/msg/Twist"
+  gz_type_name: "gz.msgs.Twist"
+  direction: ROS_TO_GZ
+
+# Odometry bridge - wheel-integrated (DiffDrive), matches real hardware's
+# odometry source (dead-reckoning, same real error characteristic - drifts
+# under wheel slip the way real wheel odometry would). This is what
+# rl_nav_controller actually consumes as /odom.
+- ros_topic_name: "odom"
+  gz_topic_name: "odom"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+# Ground-truth odometry bridge (OdometryPublisher, immune to wheel slip) - kept
+# on a SEPARATE topic, not consumed by rl_nav_controller, purely for ongoing
+# side-by-side comparison against the wheel-odom /odom above (e.g.
+# `ros2 topic echo /ground_truth_odom` alongside `/odom`) rather than needing
+# an ad hoc `gz topic -e .../dynamic_pose/info` check every time.
+- ros_topic_name: "ground_truth_odom"
+  gz_topic_name: "ground_truth_odom"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS
+
+- ros_topic_name: "tf"
+  gz_topic_name: "tf"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS
+
+  # Joint state bridge
+- ros_topic_name: "joint_states"
+  gz_topic_name: "joint_states"
+  ros_type_name: "sensor_msgs/msg/JointState"
+  gz_type_name: "gz.msgs.Model"
+  direction: GZ_TO_ROS
+
+  # depth image
+- ros_topic_name: "zed/zed_node/depth/depth_registered"
+  gz_topic_name: "zed_x_camera"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+
+  # 2026-10-26 (VIO test, paper revision item 4.3): ZED2 stereo pair + IMU from
+  # gazebo_real.xacro, for a visual-inertial odometry stand-in. Not read by the policy.
+- ros_topic_name: "zed/left/image_raw"
+  gz_topic_name: "zed/left/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "zed/left/camera_info"
+  gz_topic_name: "zed/left/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+- ros_topic_name: "zed/right/image_raw"
+  gz_topic_name: "zed/right/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "zed/right/camera_info"
+  gz_topic_name: "zed/right/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+- ros_topic_name: "zed/imu"
+  gz_topic_name: "zed/imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS
+# 2026-11-02: base_link IMU (gazebo_real.xacro, imu:=true) for the wheel-inertial odometry test.
+# Harmless when the sensor is off (nothing is published on the gz side).
+- ros_topic_name: "imu"
+  gz_topic_name: "imu"
+  ros_type_name: "sensor_msgs/msg/Imu"
+  gz_type_name: "gz.msgs.IMU"
+  direction: GZ_TO_ROS

@@ -1,0 +1,54 @@
+Bootstrap: localimage
+From: <path to your ROS 2 Jazzy + Gazebo Harmonic sandbox image>
+
+# Base = a COPY of the existing ROS container (itself built from
+# osrf/ros:jazzy-desktop-full). It is only read, never modified. Chosen over pulling
+# docker://osrf/ros:jazzy-desktop-full because that download ran at ~0.6 MB/s.
+
+# OpenVINS (stereo-inertial VIO) for the paper-revision VIO test in Gazebo
+# (REVISION_TODO.md item 4.3). Separate container: the ROS workspace (~/sru_ws)
+# and the existing ros_jazzy_sandbox are not touched.
+#
+# Source: rpng/open_vins at PR #500 ("Added support for ROS2 Jazzy and Ubuntu
+# 24.04", not merged upstream; several users report it builds and runs on
+# Jazzy/24.04, and it includes the Ceres-on-24.04 segfault fix). The exact commit
+# is written to /opt/ov_ws/OPENVINS_COMMIT.
+#
+# Build steps (run as a normal user):
+#   apptainer build --fakeroot --sandbox <dir> openvins_jazzy.def   # this file: deps + source
+#   apptainer exec --fakeroot --writable <dir> bash /opt/ov_ws/build.sh
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        git build-essential cmake libceres-dev libeigen3-dev libboost-all-dev \
+        python3-colcon-common-extensions \
+        ros-jazzy-cv-bridge ros-jazzy-image-transport ros-jazzy-tf2-ros
+    rm -rf /var/lib/apt/lists/*
+
+    mkdir -p /opt/ov_ws/src
+    cd /opt/ov_ws/src
+    git clone https://github.com/rpng/open_vins.git
+    cd open_vins
+    git fetch origin pull/500/head:jazzy_pr500
+    git checkout jazzy_pr500
+    git rev-parse HEAD > /opt/ov_ws/OPENVINS_COMMIT
+
+    cat > /opt/ov_ws/build.sh << 'EOF'
+#!/bin/bash
+set -e
+source /opt/ros/jazzy/setup.bash
+cd /opt/ov_ws
+colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release \
+    --packages-select ov_core ov_init ov_msckf \
+    --parallel-workers 8 --event-handlers console_cohesion+
+echo "OPENVINS_BUILD_OK commit $(cat /opt/ov_ws/OPENVINS_COMMIT)"
+EOF
+    chmod +x /opt/ov_ws/build.sh
+
+%environment
+    export OV_WS=/opt/ov_ws
+
+%runscript
+    exec bash -c "source /opt/ros/jazzy/setup.bash && source /opt/ov_ws/install/setup.bash && exec \"\$@\"" bash "$@"

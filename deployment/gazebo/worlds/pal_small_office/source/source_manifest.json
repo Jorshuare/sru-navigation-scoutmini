@@ -1,0 +1,12 @@
+{
+  "small_office.world": {
+    "url": "https://raw.githubusercontent.com/pal-robotics/pal_gazebo_worlds/humble-devel/worlds/small_office.world",
+    "sha256": "eba8ed5a528d39ce993822ad7fffdd3f09a5c4c7a3b347e6b765f2bac8b33b71",
+    "bytes": 127912
+  },
+  "LICENSE": {
+    "url": "https://raw.githubusercontent.com/pal-robotics/pal_gazebo_worlds/humble-devel/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "bytes": 11357
+  }
+}

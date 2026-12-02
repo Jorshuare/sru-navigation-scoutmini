@@ -1,0 +1,18 @@
+Bootstrap: localimage
+From: <path to your ROS 2 Jazzy + Gazebo Harmonic sandbox image>
+
+# 2026-11-14: Nav2 (map-based baseline for the paper revision, reviewer 2) in its OWN container.
+# Base = a COPY of the existing ROS container (read only, never modified), as for the OpenVINS container.
+# The ROS workspace (~/sru_ws) and ros_jazzy_sandbox are not touched. No admin rights needed:
+#   apptainer build --fakeroot --sandbox <nav2 sandbox dir> nav2_jazzy.def
+
+%post
+    set -e
+    export DEBIAN_FRONTEND=noninteractive
+    apt-get update
+    apt-get install -y --no-install-recommends ros-jazzy-navigation2 ros-jazzy-nav2-bringup ros-jazzy-nav2-mppi-controller \
+        ros-jazzy-nav2-smac-planner ros-jazzy-nav2-regulated-pure-pursuit-controller ros-jazzy-depthimage-to-laserscan
+    rm -rf /var/lib/apt/lists/*
+
+%labels
+    Purpose Nav2 map-based baseline (sru_retrain/nav2_baseline)

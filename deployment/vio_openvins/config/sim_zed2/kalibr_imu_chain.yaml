@@ -1,0 +1,45 @@
+%YAML:1.0
+# IMU config for the SIMULATED ZED2 IMU (gazebo_real.xacro sensor zed_imu: 400 Hz requested,
+# 500 Hz delivered, measured 2026-10-27, because Gazebo steps at 1 ms and rounds the period to 2 ms).
+# Format from rpng/open_vins config/euroc_mav/kalibr_imu_chain.yaml.
+#
+# NOISE VALUES ARE PLACEHOLDERS: the simulated IMU currently has NO noise (pipeline test),
+# but the filter needs non-zero values. These are the EuRoC (ADIS16448) values, a
+# realistic order of magnitude. Before the real experiment, replace them (and add the
+# same noise to the simulated IMU) with the robot ZED2's own firmware values:
+# SensorParameters.noise_density / random_walk, read with the ZED SDK.
+
+imu0:
+  T_i_b:
+    - [1.0, 0.0, 0.0, 0.0]
+    - [0.0, 1.0, 0.0, 0.0]
+    - [0.0, 0.0, 1.0, 0.0]
+    - [0.0, 0.0, 0.0, 1.0]
+  accelerometer_noise_density: 2.0000e-3  # [ m / s^2 / sqrt(Hz) ]  PLACEHOLDER (EuRoC)
+  accelerometer_random_walk: 3.0000e-3    # [ m / s^3 / sqrt(Hz) ]  PLACEHOLDER (EuRoC)
+  gyroscope_noise_density: 1.6968e-04     # [ rad / s / sqrt(Hz) ]  PLACEHOLDER (EuRoC)
+  gyroscope_random_walk: 1.9393e-05       # [ rad / s^2 / sqrt(Hz) ] PLACEHOLDER (EuRoC)
+  rostopic: /zed/imu
+  time_offset: 0.0
+  update_rate: 500.0
+  model: "kalibr"
+  Tw:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  R_IMUtoGYRO:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  Ta:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  R_IMUtoACC:
+    - [ 1.0, 0.0, 0.0 ]
+    - [ 0.0, 1.0, 0.0 ]
+    - [ 0.0, 0.0, 1.0 ]
+  Tg:
+    - [ 0.0, 0.0, 0.0 ]
+    - [ 0.0, 0.0, 0.0 ]
+    - [ 0.0, 0.0, 0.0 ]

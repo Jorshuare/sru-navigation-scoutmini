@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Training / evaluation outputs
+logs/
+runs/
+outputs/
+videos/
+wandb/
+exported/
+*.pt
+!exts/navigation_template/navigation_template/assets/data/Policies/**/*.pt
+
+# Generated files
+deployment/gazebo/worlds/block_field/models/ISAACLAB_TRAIN_NOSTAIRS/meshes/*.dae
+deployment/gazebo/worlds/block_field/tools/heightmap_*.npy
+*.log
+.DS_Store
+.idea/
+.vscode/

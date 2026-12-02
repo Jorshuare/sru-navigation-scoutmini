@@ -1,0 +1,47 @@
+{
+  "source_sha256": "eba8ed5a528d39ce993822ad7fffdd3f09a5c4c7a3b347e6b765f2bac8b33b71",
+  "converted_world_sha256": "1ee43b6e4f6874f915091a3e7ae9bebcc35544b3e0f284d2f782da7f9aa507bd",
+  "source_collision_geometry_and_surface_settings_preserved": true,
+  "source_static_models": 24,
+  "collision_shapes": 114,
+  "legacy_materials_converted": 108,
+  "obsolete_decay_fields_removed": 24,
+  "duplicate_visual_names_renamed": 12,
+  "start_xy": [
+    -1.05,
+    -0.175
+  ],
+  "start_yaw_rad": -1.5708,
+  "start_centre_clearance_m": 1.601,
+  "goals": [
+    {
+      "number": 1,
+      "x": 1.35,
+      "y": -1.675,
+      "straight_distance_m": 2.83,
+      "geometric_route_m": 3.02,
+      "centre_clearance_m": 1.487
+    },
+    {
+      "number": 2,
+      "x": 0.625,
+      "y": -5.225,
+      "straight_distance_m": 5.32,
+      "geometric_route_m": 6.01,
+      "centre_clearance_m": 1.657
+    },
+    {
+      "number": 3,
+      "x": -3.2,
+      "y": -8.9,
+      "straight_distance_m": 8.99,
+      "geometric_route_m": 11.3,
+      "centre_clearance_m": 1.5
+    }
+  ],
+  "original_opening_width_m": 2.0,
+  "route_check_clearance_radius_m": 0.45,
+  "limit": "Static geometric connectivity with a 0.45 m circle; no driving-policy performance has been tested.",
+  "source_url": "https://github.com/pal-robotics/pal_gazebo_worlds/blob/humble-devel/worlds/small_office.world",
+  "new_world_loaded_in_gazebo": false
+}
